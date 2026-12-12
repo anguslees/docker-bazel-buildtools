@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/bash@sha256:10368ff4d517b9d3705819dc9e52462a201ec846b2aad65381bd14a66737c7c3 AS fetcher
+FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/bash@sha256:8f850135a5f131742fc275dc7920d2dfee578d3085ccf6ae052d73d9ec4937a7 AS fetcher
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -14,7 +14,7 @@ RUN curl -L -o /out/unused_deps https://github.com/bazelbuild/buildtools/release
 
 RUN chmod a+x /out/*
 
-FROM cgr.dev/chainguard/bash@sha256:10368ff4d517b9d3705819dc9e52462a201ec846b2aad65381bd14a66737c7c3
+FROM cgr.dev/chainguard/bash@sha256:8f850135a5f131742fc275dc7920d2dfee578d3085ccf6ae052d73d9ec4937a7
 
 COPY --from=fetcher /out/* /usr/local/bin/
 ENTRYPOINT []
